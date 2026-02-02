@@ -20,7 +20,7 @@ driver.add_cookie({"name": "lc-main", "value": "en_US"})
 driver.add_cookie({"name": "lc", "value": "en_US"})
 
 ##########################
-# 1️⃣ Scraper de Top 250 #
+# 1 Scraper de Top 250 #
 ##########################
 driver.get("https://www.imdb.com/chart/top/")
 
@@ -35,7 +35,7 @@ for t, r in zip(titulos_top, ratings_top):
     top_ratings[t.text.strip()] = r.text.strip()
 
 ##############################
-# 2️⃣ Scraper de recaudación #
+# 2 Scraper de recaudación #
 ##############################
 driver.get("https://www.imdb.com/list/ls098063263/")
 
@@ -55,7 +55,7 @@ for t, r in zip(titulos_sales, recaudaciones):
 driver.quit()
 
 ##################################
-# 3️⃣ Unir ambos scrapers por título
+# 3 Unir ambos scrapers por título
 ##################################
 all_titles = set(top_ratings.keys()).union(set(sales_dict.keys()))
 
@@ -70,7 +70,7 @@ for title in all_titles:
     })
 
 ##################################
-# 4️⃣ Guardar en CSV
+# 4 Guardar en CSV
 ##################################
 with open("imdb_combined.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=["Title", "Rating", "Revenue"])
@@ -88,4 +88,5 @@ df['Title'] = df['Title'].str.replace(r'^\d+\.\s*', '', regex=True)
 df.to_csv("imdb_combined_limpio.csv", index=False)
 
 print("CSV generado: imdb_combined_limpio.csv")
+
 
