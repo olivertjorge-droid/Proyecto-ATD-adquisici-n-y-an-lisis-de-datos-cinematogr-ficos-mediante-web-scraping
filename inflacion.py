@@ -33,7 +33,7 @@ cpi_table.columns = ["Year", "CPI"]
 cpi_table["Year"] = pd.to_numeric(cpi_table["Year"], errors="coerce")
 cpi_table["CPI"] = pd.to_numeric(cpi_table["CPI"], errors="coerce")
 
-# 🔥 LIMPIEZA CLAVE
+#  LIMPIEZA CLAVE
 cpi_table = cpi_table.dropna()
 cpi_table = cpi_table[cpi_table["CPI"] > 0]
 
@@ -68,4 +68,5 @@ df["Year"] = df["Year"].astype(int)
 df.to_csv(CSV_OUTPUT, index=False)
 
 print("CSV generado correctamente, limpio y sin valores inválidos")
+
 
